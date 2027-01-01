@@ -4,10 +4,12 @@ This extension lives in `https://github.com/mackoj/urkel-vscode-lang`. It makes 
 
 ## Setup flow
 
-1. Build `urkel-lsp` from the Urkel repository:
+1. Build `urkel-lsp` from [urkel-tools](https://github.com/mackoj/urkel-tools):
 
    ```bash
-   swift build --product urkel-lsp
+   git clone https://github.com/mackoj/urkel-tools.git
+   cd urkel-tools
+   swift build -c release --product urkel-lsp
    ```
 
 2. Install or run this extension from the `mackoj/urkel-vscode-lang` repository:
@@ -19,7 +21,7 @@ This extension lives in `https://github.com/mackoj/urkel-vscode-lang`. It makes 
 
    ```json
    {
-     "urkel.languageServer.path": "/Users/Account/Developer/Urkel/.build/debug/urkel-lsp"
+     "urkel.languageServer.path": "/path/to/urkel-tools/.build/release/urkel-lsp"
    }
    ```
 
@@ -48,4 +50,5 @@ Open a `.urkel` file in VS Code. The file should use the `urkel` language id, an
 
 ## Notes
 
-The parser and validator logic live in `mackoj/urkel`. This extension only launches the server binary and speaks LSP to it.
+The parser and validator live in [`mackoj/urkel`](https://github.com/mackoj/urkel), and the server in
+[`mackoj/urkel-tools`](https://github.com/mackoj/urkel-tools). This extension only launches the server binary and speaks LSP to it.
